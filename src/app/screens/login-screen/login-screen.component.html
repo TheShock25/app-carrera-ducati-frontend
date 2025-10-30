@@ -1,0 +1,58 @@
+<section class="login-new">
+  <div class="login-container">
+    <!-- Top: Image -->
+    <div class="login-illustration-section">
+      <div class="welcome-message">
+        <h2>CARRERA | DUCATI</h2>
+      </div>
+      <img src="/assets/images/buap-fcc.png" alt="Ilustración de bienvenida" class="login-illustration" />
+    </div>
+
+    <!-- Bottom: Form -->
+    <div class="login-form-section">
+      <h2 class="login-title">Iniciar sesión</h2>
+      <form (ngSubmit)="login()" class="login-form" #form="ngForm">
+        <div class="form-group">
+          <label for="email"></label>
+          <input
+            type="email"
+            [(ngModel)]="username"
+            name="username"
+            class="form-control"
+            id="email"
+            placeholder="Correo electrónico"
+            autocomplete="username"
+          />
+          <div *ngIf="errors.username" class="invalid-feedback">{{ errors.username }}</div>
+        </div>
+        <div class="form-group">
+          <label for="password"></label>
+          <div style="position:relative;">
+            <input
+              [type]="type"
+              [(ngModel)]="password"
+              id="password"
+              name="password_user"
+              class="form-control pwd"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              (keyup.enter)="login()"
+              style="padding-right:40px;"
+            />
+            <span class="show-password" (click)="showPassword()" style="position:absolute; right:18px; top:50%; transform:translateY(-50%);">
+              <i [ngClass]="type == 'password' ? 'bi bi-eye-fill' : 'bi bi-eye-slash-fill'"></i>
+            </span>
+          </div>
+          <div *ngIf="errors.password" class="invalid-feedback">{{ errors.password }}</div>
+        </div>
+        <div class="form-links">
+          <a (click)="router.navigate(['olvide-contrasena'])">Recuperar contraseña</a>
+        </div>
+        <button class="btn-login" type="submit" [disabled]="load">Ingresar</button>
+        <div class="form-register">
+          ¿Aún no tienes cuenta? <a (click)="registrar()">Regístrate</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

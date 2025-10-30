@@ -1,0 +1,112 @@
+<section class="login-new">
+  <div class="login-container">
+    <!-- Cabecera: Imagen -->
+    <div class="login-illustration-section">
+      <div class="welcome-message">
+        <h2>CARRERA | DUCCATI</h2>
+      </div>
+      <img src="/assets/images/buap-fcc.png" alt="Ilustración de bienvenida" class="login-illustration" />
+    </div>
+
+    <!-- Cuerpo: Formulario -->
+    <div class="login-form-section">
+      <div class="login-brand">
+        <span class="brand-title">REGISTRATE</span>
+      </div>
+
+      <form class="login-form">
+        <!-- Nombre -->
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            placeholder="Nombre"
+          />
+        </div>
+
+        <!-- Apellidos -->
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            id="apellidos"
+            placeholder="Apellidos"
+          />
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="form-group">
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            placeholder="Correo Electronico"
+          />
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <div style="position:relative;">
+            <input
+              type="password"
+              id="password"
+              class="form-control pwd"
+              placeholder="Contraseña"
+              style="padding-right:40px;"
+            />
+            <span class="show-password">
+              <i class="bi bi-eye-fill"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="form-group">
+          <input
+            type="tel"
+            class="form-control"
+            id="telefono"
+            placeholder="Teléfono"
+          />
+        </div>
+
+        <!-- Ciudad -->
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control"
+            id="ciudad"
+            placeholder="Ciudad"
+          />
+        </div>
+
+        <!-- Edad -->
+        <div class="form-group">
+          <select class="form-control" id="edad">
+            <option value="">Edad</option>
+            <option *ngFor="let edad of edades" [value]="edad">{{edad}} años</option>
+          </select>
+        </div>
+
+        <!-- Términos y condiciones -->
+        <div class="form-group terms-group">
+          <div class="terms-checkbox">
+            <input type="checkbox" id="terminos" class="terms-input">
+            <label for="terminos" class="terms-label">
+              Acepto los <span class="terms-link">términos y condiciones</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Botón de registro -->
+        <button class="btn-register" type="submit">Registrarme</button>
+
+        <!-- Enlace a login -->
+        <div class="form-login">
+          ¿Ya tienes cuenta? <a class="login-link" (click)="irALogin()">Iniciar sesión</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
